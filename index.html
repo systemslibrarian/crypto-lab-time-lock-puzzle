@@ -186,20 +186,20 @@
           <div class="analogy">
             🔒 <strong>Analogy.</strong> Imagine a combination lock you can only open by turning the
             dial one notch at a time, where each notch’s position depends on the last. A thousand
-            friends can’t turn it faster than one person — the turns must happen in order. The number
-            of notches sets exactly how long it takes.
+            friends still have to take the turns in order. The number of notches sets the amount of
+            work. How fast you can turn the dial determines how long it takes.
           </div>
 
           <h3>How is this different from ordinary encryption?</h3>
           <ul class="spaced">
             <li><strong>Ordinary encryption:</strong> without the key you (practically) <em>never</em> open it; with the key it’s instant. Security rests on a secret.</li>
-            <li><strong>Time-lock puzzle:</strong> there’s no shared key — <em>everyone</em> opens it eventually. Security rests on <em>elapsed sequential time</em>, which you tune by choosing the number of steps.</li>
+            <li><strong>Time-lock puzzle:</strong> anyone can try to derive the opening key. The step count sets the work for this solving method, and the duration depends on the solver’s hardware.</li>
           </ul>
 
           <h3>The construction used here (RSW, 1996)</h3>
           <p class="small muted">
             Rivest, Shamir &amp; Wagner. We pick a modulus <code>N = p·q</code> and a base <code>a</code>.
-            The answer is <code>b = a^(2^t) mod N</code>. To get <code>b</code> you must square
+            The answer is <code>b = a^(2^t) mod N</code>. The sequential solver squares
             <code>t</code> times <em>in sequence</em>:
           </p>
           <div class="mono-box" tabindex="0" role="group" aria-label="Sequential squaring chain">x₀ = a  →  x₁ = x₀² mod N  →  x₂ = x₁² mod N  →  …  →  xₜ = a^(2^t) mod N = b</div>
@@ -263,7 +263,7 @@
           </div>
 
           <div id="createOut" style="display:none">
-            <h3 style="margin-top:1.4rem">Public parameters — safe to share</h3>
+            <h3 id="createOutHeading" tabindex="-1" style="margin-top:1.4rem">Public parameters — safe to share</h3>
             <p class="small muted">This is exactly what a solver receives. It contains no secret key and no factorisation.</p>
             <div class="params" id="pubParams"></div>
             <button class="action ghost" id="copyJsonBtn" type="button">Copy puzzle as JSON</button>
@@ -316,7 +316,7 @@
           <div class="status is-idle" id="solveStatus" role="status" aria-live="polite">
             <span class="ico" aria-hidden="true">⏳</span><span>Load a puzzle to begin.</span>
           </div>
-          <div class="reveal" id="reveal" style="display:none"></div>
+          <div class="reveal" id="reveal" tabindex="-1" role="region" aria-label="Opened message" style="display:none"></div>
         </div>
       </section>
 
@@ -359,11 +359,13 @@
 
           <h3>What if someone cheats or skips steps?</h3>
           <p>
-            They can’t. The message is sealed with <strong>AES-GCM</strong> keyed by
-            <code>SHA-256(b)</code>. Any wrong answer — from stopping early, guessing, or tampering
-            with the parameters — produces a wrong key, and GCM’s authentication tag rejects it. There
-            is no partial credit and no garbled-but-readable plaintext: it <strong>fails closed</strong>.
-            Try the “⚡ skip the work” button on the Solve tab to see the rejection.
+            The message is sealed with <strong>AES-GCM</strong> keyed by <code>SHA-256(b)</code>.
+            If the key or sealed data fails authentication, the browser reveals no plaintext.
+            A successful authentication checks the sealed message under the derived key.
+            Puzzle metadata such as the displayed step count is not included as associated data,
+            and the tag does not measure how much work a solver did. For a fresh puzzle with a
+            positive step count, try the Solve tab’s
+            “Try to skip the work” button to see the usual rejection.
           </p>
           <p class="note">
             ⚠️ This is an <strong>educational</strong> build. Real deployments use 2048-bit+ moduli,
@@ -378,13 +380,13 @@
         <div class="card">
           <h2>Where time-lock puzzles (and VDFs) are used</h2>
           <ul class="spaced">
-            <li><strong>Randomness beacons.</strong> Force a delay between when an input is fixed and when the random output is known, so no one can grind the result to their advantage.</li>
-            <li><strong>Sealed-bid auctions.</strong> Bidders submit time-locked bids; none can be opened until after the deadline, removing the need to trust an auctioneer to keep them sealed.</li>
-            <li><strong>Fair multi-party computation &amp; commitments.</strong> Guarantee that committed values become readable only after a set time, preventing early peeking or selective abort.</li>
-            <li><strong>Blockchain delay mechanisms.</strong> Leader election and front-running resistance use enforced delays so an adversary can’t precompute the next step.</li>
+            <li><strong>Randomness beacons.</strong> A VDF can make it harder to evaluate many candidate outputs after fixing an input.</li>
+            <li><strong>Sealed-bid auctions.</strong> A protocol can use puzzles to make opening bids early costly. It must account for the fastest hardware a solver might use and who holds a shortcut.</li>
+            <li><strong>Fair multi-party computation &amp; commitments.</strong> Some protocols use sequential work as part of recovering committed values when a participant stops cooperating.</li>
+            <li><strong>Blockchain delay mechanisms.</strong> Protocols can use sequential work to limit how early participants learn a result.</li>
             <li><strong>“Send a message to the future.”</strong> Escrow, dead-man switches, or delayed disclosure where you want openability without trusting a custodian.</li>
           </ul>
-          <p class="muted small">Each case shares one need: a delay that is <em>predictable</em> and that no known amount of extra hardware collapses.</p>
+          <p class="muted small">The step count sets a workload. A protocol with a deadline needs its own timing, hardware and setup assumptions.</p>
         </div>
       </section>
 
@@ -398,8 +400,8 @@
             <strong>fast public verifiability</strong>.
           </p>
           <ul class="spaced">
-            <li><strong>Time-lock puzzle:</strong> proves nothing on its own — you just learn the answer after doing the work (here, AES-GCM lets the <em>solver</em> confirm their own answer).</li>
-            <li><strong>VDF:</strong> the solver also produces a short <em>proof</em> that anyone can check in milliseconds, without redoing the <code>t</code> steps. “I really did spend the time, and here’s cheap evidence.”</li>
+            <li><strong>Time-lock puzzle:</strong> this demo uses AES-GCM to check the sealed message under the derived key.</li>
+            <li><strong>VDF:</strong> the solver supplies a short <em>proof</em> that lets anyone check the output for the stated input and work parameter without repeating all <code>t</code> steps. The proof does not establish elapsed wall-clock time.</li>
           </ul>
           <p>
             The same RSW squaring chain underlies modern VDFs (e.g. Pietrzak and Wesolowski, 2018),

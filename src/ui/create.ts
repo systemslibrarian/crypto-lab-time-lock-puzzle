@@ -115,6 +115,7 @@ export function initCreatePanel(switchToSolve: () => void): void {
     }
     const current = ++draft;
     const bits = primeBits();
+    const hadFocus = document.activeElement === createBtn;
     createBtn.disabled = true;
     out.style.display = 'none';
     setStatus(
@@ -137,10 +138,15 @@ export function initCreatePanel(switchToSolve: () => void): void {
         '✅',
         t === 0 ? 'Puzzle created with zero squarings. There is no delay.' : `Puzzle created. Solving it honestly takes ≈ ${formatDuration(t / deviceRate(bits))} of sequential work on this device.`,
       );
+      const heading = $('createOutHeading');
+      if (hadFocus && document.activeElement === document.body && heading.offsetParent) heading.focus();
     } catch (e) {
       if (current === draft) setStatus(status, 'fail', '✗', `Generation failed: ${String(e)}`);
     } finally {
-      if (current === draft) createBtn.disabled = false;
+      if (current === draft) {
+        createBtn.disabled = false;
+        if (hadFocus && document.activeElement === document.body && createBtn.offsetParent) createBtn.focus();
+      }
     }
   });
 

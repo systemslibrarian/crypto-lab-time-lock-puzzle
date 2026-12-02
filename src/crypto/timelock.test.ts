@@ -62,6 +62,13 @@ describe('end-to-end puzzle round trip', () => {
     expect(out.message).toBe('attack at dawn');
   });
 
+  it('preserves a literal leading U+FEFF in the opened message', async () => {
+    const message = '\uFEFFLibrary café 🗝️';
+    const { puzzle, expectedKey } = await createPuzzle(message, 80, 17);
+    const opened = await tryOpen(puzzle, BigInt(expectedKey));
+    expect(opened.message).toBe(message);
+  });
+
   it('fails closed when the solver skips steps (cheats)', async () => {
     const t = 300;
     const { puzzle } = await createPuzzle('top secret', 80, t);

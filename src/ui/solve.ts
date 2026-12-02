@@ -33,6 +33,11 @@ function buttons(running: boolean, canStop = running): void {
   $<HTMLButtonElement>('trapdoorBtn').disabled = running || !loaded || !haveTrapdoor;
 }
 
+function focusAfterAction(hadFocus: boolean, trigger: HTMLElement, target: HTMLElement): void {
+  const active = document.activeElement;
+  if (hadFocus && (active === document.body || active === trigger) && target.offsetParent) target.focus();
+}
+
 function retirePuzzle(): void {
   stopFn?.();
   stopFn = null;
@@ -60,6 +65,8 @@ function loadPuzzle(p: PublicPuzzle, fromCreate: boolean): void {
 async function honestSolve(): Promise<void> {
   if (!loaded) return;
   const puzzle = loaded;
+  const trigger = $('solveBtn');
+  const hadFocus = document.activeElement === trigger;
   resetStats();
   buttons(true);
   setStatus($('solveStatus'), 'working', '⚙️', 'Squaring sequentially… each step depends on the previous one.');
@@ -89,7 +96,7 @@ async function honestSolve(): Promise<void> {
     $('statPct').textContent = '100%';
     $('statEta').textContent = '0s';
     if (r.ok) {
-      setStatus($('solveStatus'), 'ok', '✅', `Solved honestly in ${formatDuration(r.elapsedMs / 1000)}. AES-GCM authenticated the answer — it is genuinely correct.`);
+      setStatus($('solveStatus'), 'ok', '✅', `This browser finished ${formatInt(r.done)} squarings in ${formatDuration(r.elapsedMs / 1000)}. AES-GCM authenticated the sealed message under the derived key.`);
       showReveal(`🔓 Recovered message:\n\n${r.message}`, false);
     } else {
       // Should not happen on an honest full solve, but never claim success blindly.
@@ -100,7 +107,10 @@ async function honestSolve(): Promise<void> {
   } finally {
     if (loaded === puzzle) {
       stopFn = null;
+      const hadStopFocus = document.activeElement === $('stopBtn');
       buttons(false);
+      const reveal = $('reveal');
+      focusAfterAction(hadFocus || hadStopFocus, hadStopFocus ? $('stopBtn') : trigger, reveal.offsetParent ? reveal : trigger);
     }
   }
 }
@@ -111,6 +121,8 @@ async function cheat(): Promise<void> {
   if (!loaded) return;
   resetStats();
   const puzzle = loaded;
+  const trigger = $('cheatBtn');
+  const hadFocus = document.activeElement === trigger;
   buttons(true, false);
   const n = BigInt(puzzle.n);
   const skipped = BigInt(puzzle.a) % n; // zero squarings performed
@@ -120,17 +132,20 @@ async function cheat(): Promise<void> {
   $('statSteps').textContent = '0';
   $('statPct').textContent = '0%';
   if (r.ok) {
-    setStatus($('solveStatus'), 'ok', '✅', 'Opened — but only because t = 0, meaning there was no lock to begin with.');
+    setStatus($('solveStatus'), 'ok', '✅', 'The starting value gave a key that opened this message. Authentication does not measure the work used to obtain the key.');
     showReveal(`Message: ${r.message}`, false);
   } else {
-    setStatus($('solveStatus'), 'fail', '🚫', `Rejected. Submitting the base a without doing the ${formatInt(loaded.t)} squarings yields the wrong key, and AES-GCM’s auth tag fails closed — no plaintext leaks.`);
+    setStatus($('solveStatus'), 'fail', '🚫', 'Rejected. The key derived from the starting value did not authenticate this sealed message. AES-GCM fails closed and the browser reveals no plaintext.');
   }
+  focusAfterAction(hadFocus, trigger, r.ok ? $('reveal') : trigger);
 }
 
 // The creator reduces the exponent modulo phi(N), then raises the base modulo N.
 async function trapdoorOpen(): Promise<void> {
   const { trapdoor } = getState();
   if (!loaded || !trapdoor) return;
+  const trigger = $('trapdoorBtn');
+  const hadFocus = document.activeElement === trigger;
   resetStats();
   setStatus($('solveStatus'), 'trapdoor', '🔓', 'Opening with the creator trapdoor φ(N)…');
   const b = openWithTrapdoor(BigInt(loaded.a), BigInt(loaded.n), loaded.t, BigInt(trapdoor.phi));
@@ -146,6 +161,7 @@ async function trapdoorOpen(): Promise<void> {
   } else {
     setStatus($('solveStatus'), 'fail', '✗', 'Trapdoor open failed — parameters inconsistent.');
   }
+  focusAfterAction(hadFocus, trigger, r.ok ? $('reveal') : trigger);
 }
 
 function showReveal(text: string, trap: boolean): void {

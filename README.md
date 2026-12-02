@@ -4,17 +4,21 @@ An interactive, browser-only demonstration of the **Rivest–Shamir–Wagner (RS
 
 ## 1. What It Is
 
-A **time-lock puzzle** seals a message so that recovering it requires a fixed amount of *sequential* computation — work with no known parallel speed-up, so more cores buy an attacker almost nothing. (That sequentiality is an *assumption, not a theorem*: nobody has proved that repeated squaring modulo an RSA modulus cannot be parallelised. RSW's sequential-squaring assumption is a conjecture that has held since 1996, and this construction — like every VDF built on it — rests on it.) This demo uses the RSW construction: pick an RSA-style modulus `N = p·q` and a base `a`; the answer is `b = a^(2^t) mod N`, reachable only by squaring `t` times in order (`xᵢ₊₁ = xᵢ² mod N`). The message itself is sealed with real **AES-256-GCM** under `SHA-256(b)`. Unlike ordinary encryption, there is no shared secret key — *anyone* can open it eventually; security comes from elapsed sequential time, tuned by the step count `t`. The factorisation of `N` is a trapdoor that lets the creator (and only the creator) open it instantly.
+A **time-lock puzzle** seals a message under a key that anyone can try to derive. This demo uses the Rivest–Shamir–Wagner construction. Given an RSA-style modulus `N = p·q` and a base `a`, the ordinary solver calculates `b = a^(2^t) mod N` by squaring `t` times in order (`xᵢ₊₁ = xᵢ² mod N`). For suitable parameters, the construction assumes there is no substantially faster route without a trapdoor. The factorisation of `N` gives its holder a shortcut. The step count sets the work for the squaring algorithm. Its duration depends on the hardware.
+
+The demo seals the message with **AES-256-GCM** under `SHA-256(b)`. Successful authentication checks the sealed message under that derived key. The demo does not include puzzle metadata such as the displayed step count as GCM associated data, and success alone provides no evidence about how the solver obtained the key.
 
 > **Scope.** Not production crypto — a teaching demo. BigInt squaring and WebCrypto AES-GCM are real; the default 1024-bit modulus and this implementation are not a production security claim. Use invented messages. The creator retains a trapdoor, and a measured browser delay is not a guarantee about an attacker's hardware.
 
 ## 2. When to Use It
 
 - **Sending data into the future / delayed disclosure** — escrow or dead-man switches where openability must not depend on trusting a custodian.
-- **Sealed-bid auctions** — bids that cannot be opened before a deadline, with no trusted auctioneer holding the plaintext.
-- **Randomness beacons & commit-reveal** — force a delay between fixing an input and learning the output so no one can grind the result.
-- **As the engine of a Verifiable Delay Function (VDF)** — the same squaring chain underlies Pietrzak/Wesolowski VDFs, which add a fast-to-check proof.
-- **When NOT to use it:** anything needing instant, key-based access control, or a *guaranteed wall-clock* delay — the delay is one squaring on the *attacker's fastest available hardware* times `t`, so the puzzle opens no sooner than that but faster hardware still opens it sooner than you might have planned for. Time-lock puzzles bound parallel speed-up, not absolute time.
+- **Sealed-bid auctions** — a protocol can make early opening costly if its setup and hardware assumptions hold.
+- **Randomness beacons & commit-reveal** — a VDF can make it harder to test many candidate outputs after fixing an input.
+- **As the engine of a Verifiable Delay Function (VDF)** — the same squaring chain underlies Pietrzak/Wesolowski VDFs. Their fast-to-check proofs establish an output for a given input and work parameter.
+- **Deadline-sensitive uses** need their own timing, hardware and setup assumptions. The step count alone provides no calendar guarantee.
+
+See [Rivest, Shamir and Wagner, §2](https://people.csail.mit.edu/rivest/pubs/RSW96.pdf#page=2) for the timing assumptions and [Boneh et al.](https://crypto.stanford.edu/~dabo/pubs/abstracts/VDF.html) for the VDF definition.
 
 ## 3. Live Demo
 
@@ -31,7 +35,7 @@ npm install
 npm run dev
 ```
 
-Run the test suite with `npm test` (25 tests covering the math, including the load-bearing invariant that the sequential solve equals the trapdoor open). No environment variables are required.
+Run `npm test` to check the math and message handling, including that the sequential solve and trapdoor shortcut derive the same key. No environment variables are required.
 
 ## 5. Part of the Crypto-Lab Suite
 

@@ -1,10 +1,8 @@
 // The secret message is sealed with real AES-256-GCM (WebCrypto), keyed by a
 // SHA-256 hash of the puzzle answer b = a^(2^t) mod N. Consequences that the
 // demo leans on:
-//   * Recovering the message REQUIRES the exact b. A wrong b (skipped steps,
-//     tampered params) yields a wrong key, and GCM's auth tag makes decryption
-//     fail closed — no partial/garbled plaintext leaks. That is the "cheating
-//     is detected" lesson, enforced by the cryptography, not by a UI check.
+// GCM verifies the sealed message under the derived key. Puzzle metadata
+// such as the step count is not passed to GCM as associated data.
 
 import { bigintToBytes } from './bigint';
 
@@ -66,7 +64,7 @@ export async function openMessage(
       key,
       fromB64(ciphertext) as BufferSource,
     );
-    return new TextDecoder().decode(pt);
+    return new TextDecoder('utf-8', { ignoreBOM: true }).decode(pt);
   } catch {
     return null; // authentication failed — wrong key, fail closed
   }

@@ -53,5 +53,8 @@ function initTabs(): (id: string) => void {
 }
 
 const activate = initTabs();
-initCreatePanel(() => activate('tab-solve'));
+initCreatePanel(() => {
+  activate('tab-solve');
+  document.getElementById('tab-solve')?.focus();
+});
 initSolvePanel();
