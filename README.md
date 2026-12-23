@@ -43,10 +43,6 @@ Run `npm test` to check the math and message handling, including that the sequen
 > [systemslibrarian.github.io/crypto-lab](https://systemslibrarian.github.io/crypto-lab/)
 > — spanning Atbash (600 BCE) through NIST FIPS 203/204/205 (2024).
 
----
-
-*"Whether you eat or drink, or whatever you do, do all to the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -78,3 +74,7 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*"Whether you eat or drink, or whatever you do, do all to the glory of God." — 1 Corinthians 10:31*

@@ -33,13 +33,22 @@ function initTabs(): (id: string) => void {
   }
 
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => activate(tab.id));
-    // Roving arrow-key navigation across the tablist (WAI-ARIA tabs pattern).
+    tab.addEventListener('click', () => {
+      activate(tab.id);
+      // Bring the panel's top to just under the sticky top bar (.panel has
+      // the scroll-margin-top that clears it).
+      document.getElementById(tab.getAttribute('aria-controls') ?? '')?.scrollIntoView({ block: 'start' });
+    });
+    // Roving arrow-key navigation across the tablist (WAI-ARIA tabs pattern),
+    // with Home and End jumping to the first and last tab.
     tab.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      let next: HTMLButtonElement;
+      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      else return;
       e.preventDefault();
-      const dir = e.key === 'ArrowRight' ? 1 : -1;
-      const next = tabs[(i + dir + tabs.length) % tabs.length];
       next.focus();
       activate(next.id);
     });

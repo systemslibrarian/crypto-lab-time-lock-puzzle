@@ -102,65 +102,79 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-#app { max-width: 920px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.5rem); }
+/* The page's one content column. <main id="app">, Further reading, Related
+   demos and the scripture footer all sit in it, so they share its edges. */
+.page-column { max-width: 920px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem) 0; }
 
 /* ---------- hero ---------- */
 /* Theme mapping for this demo: --text-dim -> --text-2 (its muted body text);
    accent/border use this demo's amber --accent and --border. Both themes pass
    axe AA: --text-2 (#a0aec0 dark / #46557a light) on --bg clears 4.5:1, and the
    why-box tint is a low-alpha accent mix over the page background. */
-.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
+.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;padding:1.25rem 0 1.5rem;border-bottom:1px solid var(--border);}
 .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
 .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;}
-.cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;opacity:.85;}
+.cl-hero-sub{margin:.4rem 0 0;color:var(--accent-strong);font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;}
 .cl-hero-desc{margin:.55rem 0 0;font-size:1rem;line-height:1.5;color:var(--text-2);max-width:60ch;}
-.cl-hero-why{flex:0 1 min(40%,26rem);min-width:min(100%,15rem);border:1px solid var(--border);border-radius:10px;padding:.85rem 1.05rem;background:color-mix(in oklab,var(--accent) 6%,transparent);}
-.cl-hero-why-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;}
+.cl-hero-why{flex:0 1 min(40%,26rem);min-width:min(100%,15rem);border:1px solid var(--border-2);border-radius:8px;padding:.85rem 1.05rem;background:color-mix(in oklab,var(--accent) 8%,var(--bg-2));}
+.cl-hero-why-label{display:block;color:var(--accent-strong);font-size:.68rem;font-weight:700;letter-spacing:.14em;}
 .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;}
 @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
 
-/* ---------- tabs ---------- */
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 1.5rem;
-  position: sticky;
-  top: 0;
-  background: var(--bg);
-  padding-top: 0.5rem;
-  z-index: 5;
+/* ---------- exhibit strip (the six tabs) ---------- */
+/* The shared strip. --strip-line is the cell boundary, mapped to this lab's
+   control-border colour: 4.20:1 on the page, 3.61:1 on a cell and 3.09:1 on a
+   hovered cell. The cell lines are real top and left borders, not the inset
+   box-shadow of the shared sheet, because e2e/nontext.ts measures a tab's
+   borders and fill, not its shadow; the list draws the right and bottom edge. */
+.exhibit-strip { --strip-line: var(--border-control); margin: 1.25rem 0; }
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
 }
-.tab {
-  appearance: none;
-  background: transparent;
-  border: 1px solid transparent;
-  border-bottom: none;
-  color: var(--text-2);
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-top: 1px solid var(--strip-line);
+  border-left: 1px solid var(--strip-line);
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--text);
   font: inherit;
-  font-size: 0.9rem;
-  padding: 0.6rem 0.95rem;
-  min-height: var(--tap-min);
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
-.tab:hover { color: var(--text); background: var(--panel); }
-/* The selected tab's boundary is a CONTROL boundary, so it takes
-   --border-control (>= 3:1 vs the page) rather than the decorative --border,
-   which measured 1.23:1 against --bg in the light theme and 1.55:1 in the
-   dark one. The inset accent bar is a strong second cue, but it is a
-   box-shadow: it is not a border, and 1.4.11 is not satisfied by a delineator
-   that only some of the boundary carries. */
-.tab[aria-selected='true'] {
-  color: var(--accent-strong);
-  border-color: var(--border-control);
-  background: var(--panel);
-  box-shadow: inset 0 2px 0 var(--accent);
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-2); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent-strong); }
+@media (max-width: 760px) {
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
-.tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-.panel { display: none; animation: fade 0.2s ease; }
+.panel { display: none; animation: fade 0.2s ease; scroll-margin-top: 5rem; }
 .panel[data-active='true'] { display: block; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
@@ -351,36 +365,44 @@ ul.spaced li { margin-bottom: 0.5rem; }
    Status meaning still survives because every banner pairs icon + text. */
 @media (forced-colors: active) {
   .card, .status, .stat, .mono-box, .progress-track, .reveal,
-  button.action, .copy, .tab[aria-selected='true'] {
+  button.action, .copy {
     border: 1px solid CanvasText;
   }
+  .exhibit-strip-item[aria-selected='true'] { border-bottom-color: Highlight; }
   .progress-fill { background: Highlight; }
   :focus-visible { outline: 3px solid Highlight; }
 }
 
-/* Page footer landmark */
-.scripture-footer {
-  text-align: center;
-  padding: 2rem 1rem;
-  font-size: 0.85rem;
-  border-top: 1px solid var(--border);
-  color: var(--text-2);
-  margin-top: 2rem;
-}
-
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* ---------- end of the page: Further reading, Related demos, verse ---------- */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--panel);
-  color: var(--text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-2); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent-strong);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-2); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
