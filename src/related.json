@@ -1,0 +1,8 @@
+[
+  { "id": "vdf", "title": "VDF" },
+  { "id": "beacon-lock", "title": "Beacon Lock" },
+  { "id": "factor-forge", "title": "Factor Forge" },
+  { "id": "rsa-educational", "title": "Educational RSA" },
+  { "id": "aes-modes", "title": "AES Modes" },
+  { "id": "commit-gate", "title": "Commit Gate" }
+]

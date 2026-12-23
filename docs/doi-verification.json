@@ -33,6 +33,85 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
       "note": null
+    },
+    {
+      "catalogId": "EP2020-0812",
+      "doi": "10.1007/978-3-030-56877-1_17",
+      "title": "Generically Speeding-Up Repeated Squaring Is Equivalent to Factoring: Sharp Thresholds for All Generic-Ring Delay Functions",
+      "authors": [
+        "Lior Rotem",
+        "Gil Segev"
+      ],
+      "year": "2020",
+      "venue": "Advances in Cryptology – CRYPTO 2020",
+      "publisher": "Springer",
+      "citation": "Lior Rotem and Gil Segev. Generically Speeding-Up Repeated Squaring Is Equivalent to Factoring: Sharp Thresholds for All Generic-Ring Delay Functions. Advances in Cryptology – CRYPTO 2020, Springer, 2020.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-56877-1_17",
+      "note": "OpenAlex carries no abstract for this DOI; the Further reading note restates the result named in the title."
+    },
+    {
+      "catalogId": "EP2020-0480",
+      "doi": "10.1109/TC.2020.3043400",
+      "title": "Low-Latency ASIC Algorithms of Modular Squaring of Large Integers for VDF Evaluation",
+      "authors": [
+        "Ahmet Can Mert",
+        "Erdinç Öztürk",
+        "Erkay Savaş"
+      ],
+      "year": "2020",
+      "venue": "IEEE Transactions on Computers",
+      "publisher": "IEEE",
+      "citation": "Ahmet Can Mert, Erdinç Öztürk and Erkay Savaş. Low-Latency ASIC Algorithms of Modular Squaring of Large Integers for VDF Evaluation. IEEE Transactions on Computers, 2020.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tc.2020.3043400"
+    },
+    {
+      "catalogId": "CL309",
+      "doi": "10.1007/978-3-319-96884-1_25",
+      "title": "Verifiable Delay Functions",
+      "authors": [
+        "Dan Boneh",
+        "Joseph Bonneau",
+        "Benedikt Bünz",
+        "Ben Fisch"
+      ],
+      "year": "2018",
+      "venue": "Advances in Cryptology – CRYPTO 2018",
+      "publisher": "Springer",
+      "citation": "Dan Boneh, Joseph Bonneau, Benedikt Bünz and Ben Fisch. Verifiable Delay Functions. Advances in Cryptology – CRYPTO 2018, Springer, 2018.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-96884-1_25",
+      "note": "The catalog row lists the IACR ePrint version (2018/601) without a DOI; this DOI is the published CRYPTO 2018 version, with the same title, year and first author. The catalog was not edited. OpenAlex carries no abstract for this DOI; the note's description of VDFs follows the OpenAlex abstract of Mahmoody, Smith and Wu (doi:10.4230/LIPIcs.ICALP.2020.83), which credits this paper with introducing the notion."
+    },
+    {
+      "catalogId": "CL114",
+      "doi": "10.62056/av7tudhdj",
+      "title": "A Survey of Two Verifiable Delay Functions Using Proof of Exponentiation",
+      "authors": [
+        "Dan Boneh",
+        "Benedikt Bünz",
+        "Ben Fisch"
+      ],
+      "year": "2024",
+      "venue": "IACR Communications in Cryptology",
+      "publisher": "International Association for Cryptologic Research",
+      "citation": "Dan Boneh, Benedikt Bünz and Ben Fisch. A Survey of Two Verifiable Delay Functions Using Proof of Exponentiation. IACR Communications in Cryptology, 2024.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.62056/av7tudhdj"
+    },
+    {
+      "catalogId": "CL11469",
+      "doi": "10.6028/NIST.SP.800-38D",
+      "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+      "authors": [
+        "Morris Dworkin"
+      ],
+      "year": "2007",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "citation": "Morris Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.6028/nist.sp.800-38d"
     }
   ]
 }

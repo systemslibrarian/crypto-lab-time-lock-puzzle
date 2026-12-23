@@ -1,5 +1,56 @@
 [
   {
+    "label": "Original time-lock puzzle paper",
+    "citation": "Ronald L. Rivest, Adi Shamir and David A. Wagner. Time-lock Puzzles and Timed-release Crypto. MIT Laboratory for Computer Science, technical report MIT/LCS/TR-684, 1996.",
+    "doi": null,
+    "officialSource": "https://hdl.handle.net/1721.1/149822",
+    "linkLabel": "MIT/LCS/TR-684 at DSpace@MIT",
+    "noDoiReason": "Published as an MIT technical report, which has no DOI; the link is the report's record in MIT's own repository.",
+    "catalogId": "CL18610",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces time-lock puzzles for sending information into the future and proposes the puzzle this lab builds, which rests on the assumption that repeated squaring modulo an RSA modulus is inherently sequential."
+  },
+  {
+    "label": "Repeated squaring and factoring",
+    "citation": "Lior Rotem and Gil Segev. Generically Speeding-Up Repeated Squaring Is Equivalent to Factoring: Sharp Thresholds for All Generic-Ring Delay Functions. Advances in Cryptology – CRYPTO 2020, Springer, 2020.",
+    "doi": "10.1007/978-3-030-56877-1_17",
+    "catalogId": "EP2020-0812",
+    "checkedUtc": "2026-12-23",
+    "note": "Proves that speeding up repeated squaring with generic-ring algorithms is equivalent to factoring the modulus, which ties the Security tab's sequentiality assumption to the factorisation behind the creator's trapdoor."
+  },
+  {
+    "label": "Fastest squaring hardware",
+    "citation": "Ahmet Can Mert, Erdinç Öztürk and Erkay Savaş. Low-Latency ASIC Algorithms of Modular Squaring of Large Integers for VDF Evaluation. IEEE Transactions on Computers, 2020.",
+    "doi": "10.1109/TC.2020.3043400",
+    "catalogId": "EP2020-0480",
+    "checkedUtc": "2026-12-23",
+    "note": "Designs modular-squaring circuits for ASICs that aim at the lowest latency for a^(2^t) mod N, the fastest-hardware question that the Security tab says sets the real delay against an attacker."
+  },
+  {
+    "label": "Verifiable delay functions defined",
+    "citation": "Dan Boneh, Joseph Bonneau, Benedikt Bünz and Ben Fisch. Verifiable Delay Functions. Advances in Cryptology – CRYPTO 2018, Springer, 2018.",
+    "doi": "10.1007/978-3-319-96884-1_25",
+    "catalogId": "CL309",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces verifiable delay functions, which take a long sequential computation to evaluate but have outputs anyone can check quickly: the property the VDFs tab adds to this puzzle."
+  },
+  {
+    "label": "Survey of the Pietrzak and Wesolowski VDFs",
+    "citation": "Dan Boneh, Benedikt Bünz and Ben Fisch. A Survey of Two Verifiable Delay Functions Using Proof of Exponentiation. IACR Communications in Cryptology, 2024.",
+    "doi": "10.62056/av7tudhdj",
+    "catalogId": "CL114",
+    "checkedUtc": "2026-12-23",
+    "note": "Compares the two VDFs the VDFs tab names, Pietrzak's and Wesolowski's, gives a new security proof for one, presents an attack on an incorrect implementation of the other, and compares the assumptions each needs."
+  },
+  {
+    "label": "AES-GCM mode",
+    "citation": "Morris Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
+    "doi": "10.6028/NIST.SP.800-38D",
+    "catalogId": "CL11469",
+    "checkedUtc": "2026-12-23",
+    "note": "Specifies the authenticated encryption that seals the message here; its decryption returns no plaintext when the tag does not verify, which is why the Solve tab's attempt to skip the work fails closed."
+  },
+  {
     "label": "AES component",
     "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023.",
     "doi": "10.6028/NIST.FIPS.197-upd1",

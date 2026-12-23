@@ -421,14 +421,36 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Original time-lock puzzle paper.</strong> Ronald L. Rivest, Adi Shamir and David A. Wagner. Time-lock Puzzles and Timed-release Crypto. MIT Laboratory for Computer Science, technical report MIT/LCS/TR-684, 1996. <a href="https://hdl.handle.net/1721.1/149822" target="_blank" rel="noopener noreferrer">MIT/LCS/TR-684 at DSpace@MIT</a>. Introduces time-lock puzzles for sending information into the future and proposes the puzzle this lab builds, which rests on the assumption that repeated squaring modulo an RSA modulus is inherently sequential.</li>
+      <li><strong>Repeated squaring and factoring.</strong> Lior Rotem and Gil Segev. Generically Speeding-Up Repeated Squaring Is Equivalent to Factoring: Sharp Thresholds for All Generic-Ring Delay Functions. Advances in Cryptology – CRYPTO 2020, Springer, 2020. <a href="https://doi.org/10.1007/978-3-030-56877-1_17" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-56877-1_17</a>. Proves that speeding up repeated squaring with generic-ring algorithms is equivalent to factoring the modulus, which ties the Security tab&#39;s sequentiality assumption to the factorisation behind the creator&#39;s trapdoor.</li>
+      <li><strong>Fastest squaring hardware.</strong> Ahmet Can Mert, Erdinç Öztürk and Erkay Savaş. Low-Latency ASIC Algorithms of Modular Squaring of Large Integers for VDF Evaluation. IEEE Transactions on Computers, 2020. <a href="https://doi.org/10.1109/TC.2020.3043400" target="_blank" rel="noopener noreferrer">doi:10.1109/TC.2020.3043400</a>. Designs modular-squaring circuits for ASICs that aim at the lowest latency for a^(2^t) mod N, the fastest-hardware question that the Security tab says sets the real delay against an attacker.</li>
+      <li><strong>Verifiable delay functions defined.</strong> Dan Boneh, Joseph Bonneau, Benedikt Bünz and Ben Fisch. Verifiable Delay Functions. Advances in Cryptology – CRYPTO 2018, Springer, 2018. <a href="https://doi.org/10.1007/978-3-319-96884-1_25" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-96884-1_25</a>. Introduces verifiable delay functions, which take a long sequential computation to evaluate but have outputs anyone can check quickly: the property the VDFs tab adds to this puzzle.</li>
+      <li><strong>Survey of the Pietrzak and Wesolowski VDFs.</strong> Dan Boneh, Benedikt Bünz and Ben Fisch. A Survey of Two Verifiable Delay Functions Using Proof of Exponentiation. IACR Communications in Cryptology, 2024. <a href="https://doi.org/10.62056/av7tudhdj" target="_blank" rel="noopener noreferrer">doi:10.62056/av7tudhdj</a>. Compares the two VDFs the VDFs tab names, Pietrzak&#39;s and Wesolowski&#39;s, gives a new security proof for one, presents an attack on an incorrect implementation of the other, and compares the assumptions each needs.</li>
+      <li><strong>AES-GCM mode.</strong> Morris Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. Specifies the authenticated encryption that seals the message here; its decryption returns no plaintext when the tag does not verify, which is why the Solve tab&#39;s attempt to skip the work fails closed.</li>
       <li><strong>AES component.</strong> National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.197-upd1</a>. The defining AES construction specification for the component named in the lab.</li>
       <li><strong>SHA-2 component.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The defining SHA-256 and SHA-512 function specification for the hash component.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-vdf/">VDF</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-beacon-lock/">Beacon Lock</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-factor-forge/">Factor Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-rsa-educational/">Educational RSA</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-commit-gate/">Commit Gate</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
