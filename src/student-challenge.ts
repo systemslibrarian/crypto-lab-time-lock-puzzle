@@ -32,7 +32,7 @@ export function mountTimeLockPuzzleChallenge(panel: HTMLElement, reveal: () => v
           'Suppose that a program divides the number of squarings by the number of machines. Before you run anything, decide whether it says "in time" too often, too rarely, or both.',
         notes: [
           'A device is not always equally fast. So squaring alone needs at most a quarter of the deadline, or at least four times the deadline.',
-          'If your device pauses, the lab repeats a run up to 3 times. If its speed changed too much, the run stops with an error, and this is not a loss.',
+          'If your device pauses, the lab tries a run up to 3 times. If its speed changed too much, the run stops with an error, and this is not a loss.',
           'An N of 512 bits is too small for real use. It keeps this game short.',
         ],
         links: [

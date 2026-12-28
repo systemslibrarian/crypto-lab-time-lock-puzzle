@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-28T00:14:26.383Z",
+  "recordedAt": "2026-12-28T17:24:09.835Z",
   "testFile": "src/challenge",
   "sourceSha256": "44a1ab40305a13d46f1cde90b42b7a03240149e37449ca61968602c1fef7cfc9",
-  "baselineArtifactSha256": "17e170d5e79fd78cfb69347c4ff24ab64d83e30915a51b8f63faba35270c2055",
-  "restoredArtifactSha256": "17e170d5e79fd78cfb69347c4ff24ab64d83e30915a51b8f63faba35270c2055",
+  "baselineArtifactSha256": "40b6869bb2534efe03a6d15b5ba6e36ed92e78493dd91d1d5f90d5ae730fb013",
+  "restoredArtifactSha256": "40b6869bb2534efe03a6d15b5ba6e36ed92e78493dd91d1d5f90d5ae730fb013",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "2cc06814c976ecc56487af609d98d315a45794e339f654cc65e4cd1dc55d228c",
+      "artifactSha256": "2cf5f2591266ec8fedf908fa4cff4aefc18e0c6887deb23287bd3de4aa1ea91c",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "fb0153266ee3467427325aab5a961952b8be064a72defe4d525d11b63b149a25",
+      "artifactSha256": "a57c240958050b67caf2ad9c1e9d71956ff9334c63ba431e81ca27d1f069b5d7",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a solver after the deadline is in time",
       "file": "src/challenge/open-in-time.ts",
-      "artifactSha256": "aaee2f169b580ed0a90c2e6d74f66e73326e65cc5ca34ebb22f6d261d2a0cb60",
+      "artifactSha256": "a6b5c9f447690f5c9cd7f17286c8be61b7086b2d26d604ba8634bc1a24fedc8d",
       "failedTest": "reproduces every puzzle that was worked out by hand, with the real clock"
     },
     {
       "name": "only a solver with many machines uses the shortcut",
       "file": "src/challenge/open-in-time.ts",
-      "artifactSha256": "54f8181f9f0948a676e13d5934e0f4d760e0c696bde0f34dbfd064a00912ed32",
+      "artifactSha256": "af864a41184e26cf5dffcfb800a07e351d51932586f726f01114dc2bdb2101da",
       "failedTest": "reproduces every puzzle that was worked out by hand, with the real clock"
     },
     {
       "name": "machines share one chain of squarings",
       "file": "src/challenge/open-in-time.ts",
-      "artifactSha256": "b0d221e28be3102e1bd2afe1b1aec6275096087b2edb4800bcb9bb546e061837",
+      "artifactSha256": "49cdbabc2ca8564eb385da8407a1c5abdd9e745397b671c0cc25de8e0b32a65a",
       "failedTest": "reproduces every puzzle that was worked out by hand, with the real clock"
     }
   ],

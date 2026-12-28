@@ -43,7 +43,7 @@ A game is won only when all answers agree with the lab. The lab computes no outc
 | A program that divides the work by the number of machines | none | In every game at least one late solver would be in time if machines could share the chain. |
 | The best guess without the facts | 1 in 50 | The answers are drawn first, and the 50 possible lists are equally likely. |
 
-The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. Squaring takes at most a quarter of a deadline or at least four times as long. If a device pauses in a run, the lab repeats that run up to three times. If the speed changed too much, the game ends as an error and not as a loss. The result is about the clock of this device. It does not prove that nobody can calculate the chain faster.
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. Squaring takes at most a quarter of a deadline or at least four times as long. If a device pauses in a run, the lab tries that run up to three times. If the speed changed too much, the game ends as an error and not as a loss. The result is about the clock of this device. It does not prove that nobody can calculate the chain faster.
 
 The rules of the game are in `src/challenge/open-in-time.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
 
