@@ -26,6 +26,29 @@ See [Rivest, Shamir and Wagner, §2](https://people.csail.mit.edu/rivest/pubs/RS
 
 Type a secret, choose a difficulty (number of sequential squarings `t`) and modulus size — each size is labelled with its security status: 512-bit is **broken** (factorable in hours), 1024-bit is **deprecated** (NIST-disallowed for new use since 2013, and the demo default only because generating the two primes for a 2048-bit modulus in-browser is slower), 2048-bit is the current minimum for real use — and generate a puzzle. Then solve it: watch the squarings accumulate in a Web Worker with live progress and a per-device time estimate. Contrast three openings — the **honest sequential solve**, a **cheat** that skips the work (rejected by AES-GCM, failing closed), and the **creator's trapdoor**, which computes `e = 2^t mod φ(N)` and then `b = a^e mod N`. All cryptography runs in your browser with JavaScript `BigInt` + WebCrypto; nothing is sent to a server.
 
+### Challenge: Open in Time
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-time-lock-puzzle/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| the measured speed of the device, and six puzzles, each with its number of squarings, its deadline, the number of machines of the solver, and whether the solver knows the factors of `N` | a list of six answers: `True` if the puzzle is opened before its deadline, and `False` if not |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then locks a message for each puzzle with the creator's shortcut, really squares until the end of the chain or the deadline, reads the clock, and opens the message with AES-256-GCM.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It compares the squarings divided by the measured speed with the deadline, and it knows that the factors allow the shortcut. |
+| The starter, which answers `False` for everything | none | In every game at least two puzzles are opened in time. |
+| A program that divides the work by the number of machines | none | In every game at least one late solver would be in time if machines could share the chain. |
+| The best guess without the facts | 1 in 50 | The answers are drawn first, and the 50 possible lists are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. Squaring takes at most a quarter of a deadline or at least four times as long. If a device pauses in a run, the lab repeats that run up to three times. If the speed changed too much, the game ends as an error and not as a loss. The result is about the clock of this device. It does not prove that nobody can calculate the chain faster.
+
+The rules of the game are in `src/challenge/open-in-time.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `time-lock-puzzle-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. Python has no AES of its own, so the kit seals the messages with HMAC-SHA-256. Its source is in [`python/`](python/), with its own [README](python/README.md).
+
 ## 4. How to Run Locally
 
 ```bash
@@ -35,7 +58,14 @@ npm install
 npm run dev
 ```
 
-Run `npm test` to check the math and message handling, including that the sequential solve and trapdoor shortcut derive the same key. No environment variables are required.
+Run `npm test` to check the math and message handling, including that the sequential solve and trapdoor shortcut derive the same key. It also runs the tests of the Python kit, which need Python 3.10 or newer. No environment variables are required.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 18 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ## 5. Part of the Crypto-Lab Suite
 

@@ -1,0 +1,108 @@
+{
+ "about": "Puzzles for a device with 2,000,000 squarings per second, and one tiny puzzle. All answers were worked out by hand. The page and the kit both have to reproduce them. To run a puzzle on another device, multiply its squarings by the measured rate and divide by 2,000,000.",
+ "squarings_per_second": 2000000,
+ "puzzles": [
+  {
+   "why": "150,000 squarings at 2,000,000 per second take 75 ms. The deadline is 300 ms.",
+   "puzzle": {
+    "name": "P1",
+    "squarings": 150000,
+    "deadline_ms": 300,
+    "machines": 1,
+    "knows_factors": false
+   },
+   "squaring_time_ms": 75,
+   "opened": true
+  },
+  {
+   "why": "120,000 squarings take 60 ms. The deadline is 15 ms, although P1 with more squarings was in time.",
+   "puzzle": {
+    "name": "P2",
+    "squarings": 120000,
+    "deadline_ms": 15,
+    "machines": 1,
+    "knows_factors": false
+   },
+   "squaring_time_ms": 60,
+   "opened": false
+  },
+  {
+   "why": "8,000,000 squarings take 4,000 ms. A hundred machines cannot share them, so the deadline of 200 ms passes.",
+   "puzzle": {
+    "name": "P3",
+    "squarings": 8000000,
+    "deadline_ms": 200,
+    "machines": 100,
+    "knows_factors": false
+   },
+   "squaring_time_ms": 4000,
+   "opened": false
+  },
+  {
+   "why": "The same puzzle for a solver who knows the factors: one modular power.",
+   "puzzle": {
+    "name": "P4",
+    "squarings": 8000000,
+    "deadline_ms": 200,
+    "machines": 1,
+    "knows_factors": true
+   },
+   "squaring_time_ms": 4000,
+   "opened": true
+  },
+  {
+   "why": "4,000 squarings take 2 ms. The deadline is 15 ms, and more machines do no harm.",
+   "puzzle": {
+    "name": "P5",
+    "squarings": 4000,
+    "deadline_ms": 15,
+    "machines": 1000,
+    "knows_factors": false
+   },
+   "squaring_time_ms": 2,
+   "opened": true
+  },
+  {
+   "why": "400,000 squarings take 200 ms. The deadline is 50 ms.",
+   "puzzle": {
+    "name": "P6",
+    "squarings": 400000,
+    "deadline_ms": 50,
+    "machines": 10,
+    "knows_factors": false
+   },
+   "squaring_time_ms": 200,
+   "opened": false
+  }
+ ],
+ "tiny_puzzle": {
+  "why": "N = 11 * 23 = 253. Squaring 5 gives 25, 119, 246 and 49. The shortcut: 2^4 = 16 is already below 10 * 22 = 220, and 5^16 mod 253 = 49.",
+  "p": 11,
+  "q": 23,
+  "start": 5,
+  "values": [
+   25,
+   119,
+   246,
+   49
+  ]
+ },
+ "tiny_puzzle_with_long_exponent": {
+  "why": "The same N with 10 squarings. 2^10 = 1024 = 4 * 220 + 144, so the shortcut computes 5^144 mod 253. Squaring 49 six more times gives 124, 196, 213, 82, 146 and 64.",
+  "p": 11,
+  "q": 23,
+  "start": 5,
+  "values": [
+   25,
+   119,
+   246,
+   49,
+   124,
+   196,
+   213,
+   82,
+   146,
+   64
+  ]
+ }
+}

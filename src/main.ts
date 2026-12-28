@@ -67,3 +67,7 @@ initCreatePanel(() => {
   document.getElementById('tab-solve')?.focus();
 });
 initSolvePanel();
+
+void import('./student-challenge').then(({ mountTimeLockPuzzleChallenge }) => {
+  mountTimeLockPuzzleChallenge(document.getElementById('challenge')!, () => activate('tab-challenge'));
+});
